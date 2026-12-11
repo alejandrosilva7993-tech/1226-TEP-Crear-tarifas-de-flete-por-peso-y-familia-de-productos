@@ -1,0 +1,488 @@
+/* Crear / editar tarifas de flete — estilo catálogo TEP (Material + shell). */
+
+:root {
+  --tep-page-width: 1120px;
+  --mat-underline: #9e9e9e;
+  --mat-underline-focus: #40608f;
+  --mat-label: #757575;
+  --mat-error: #c62828;
+}
+
+.main {
+  background: #eceff1;
+}
+
+.page {
+  gap: 16px;
+}
+
+/* ---------- Page title ---------- */
+
+.tf-page-head {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.tf-page-head__title {
+  margin: 0;
+  font-family: Roboto, "Segoe UI", sans-serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: #5a6a75;
+  letter-spacing: 0.01em;
+}
+
+.tf-page-head__divider {
+  height: 1px;
+  margin: 12px 0 4px;
+  background: #d5dde4;
+}
+
+/* ---------- Form + cards separadas ---------- */
+
+.tf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tf-card {
+  background: var(--tep-white);
+  border: 1px solid #e0e0e0;
+  border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+  overflow: visible;
+}
+
+.tf-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 36px;
+  padding: 0 20px;
+  background: #637583;
+  color: #fff;
+}
+
+.tf-card__title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: #fff;
+}
+
+.tf-card__body {
+  padding: 20px 24px 8px;
+}
+
+/* ---------- Material-style fields (como captura Crear Tarifa) ---------- */
+
+.tf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px 20px;
+}
+
+.tf-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tf-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-bottom: 16px;
+}
+
+.tf-field__label {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--mat-label);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.tf-field__label .req {
+  color: var(--mat-error);
+  margin-left: 1px;
+}
+
+.tf-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  border-bottom: 1px solid var(--mat-underline);
+  transition: border-color 0.15s ease;
+}
+
+.tf-field__control:focus-within {
+  border-bottom-color: var(--mat-underline-focus);
+  border-bottom-width: 2px;
+}
+
+.tf-field--error .tf-field__control {
+  border-bottom-color: var(--mat-error);
+}
+
+.tf-field__control input,
+.tf-field__control select {
+  width: 100%;
+  min-width: 0;
+  height: 32px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  color: #212121;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.tf-field__control select {
+  padding-right: 24px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23757575' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 4px center;
+}
+
+.tf-field__control input::placeholder {
+  color: #b0b0b0;
+}
+
+.tf-field__hint {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--tep-text-soft);
+  line-height: 1.35;
+}
+
+.tf-field__error {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--mat-error);
+  line-height: 1.35;
+  min-height: 0;
+}
+
+/* Datepicker estilo PrimeNG Calendar (ícono pi-calendar) */
+.tf-datepicker {
+  gap: 0;
+}
+
+.tf-datepicker__input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 4px;
+}
+
+.tf-datepicker__input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  display: none;
+}
+
+.tf-datepicker__input::-webkit-inner-spin-button,
+.tf-datepicker__input::-webkit-clear-button {
+  display: none;
+}
+
+.tf-datepicker__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #6c757d;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tf-datepicker__btn:hover {
+  background: rgba(64, 96, 143, 0.08);
+  color: var(--tep-primary);
+}
+
+.tf-datepicker__btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(64, 96, 143, 0.28);
+}
+
+.tf-datepicker__btn .pi {
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* ---------- Familias: dropdown multi-select ---------- */
+
+.tf-families[hidden] {
+  display: none !important;
+}
+
+.tf-families {
+  animation: tf-fade-in 0.18s ease both;
+  z-index: 5;
+}
+
+@keyframes tf-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tf-dropdown {
+  position: relative;
+  width: 100%;
+}
+
+.tf-dropdown__trigger {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--mat-underline);
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  color: #212121;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tf-dropdown__trigger:focus-visible {
+  outline: none;
+  border-bottom-color: var(--mat-underline-focus);
+  border-bottom-width: 2px;
+}
+
+.tf-field--error .tf-dropdown__trigger {
+  border-bottom-color: var(--mat-error);
+}
+
+.tf-dropdown.is-open .tf-dropdown__trigger {
+  border-bottom-color: var(--mat-underline-focus);
+  border-bottom-width: 2px;
+}
+
+.tf-dropdown__value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 8px;
+}
+
+.tf-dropdown__value.is-placeholder {
+  color: #9e9e9e;
+}
+
+.tf-dropdown__caret {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #757575;
+  transition: transform 0.15s ease;
+}
+
+.tf-dropdown.is-open .tf-dropdown__caret {
+  transform: rotate(180deg);
+}
+
+.tf-dropdown__panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  min-width: 220px;
+  max-height: 240px;
+  display: flex;
+  flex-direction: column;
+  background: var(--tep-white);
+  border: 1px solid var(--tep-border-strong);
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.14);
+  z-index: 40;
+  overflow: hidden;
+}
+
+.tf-dropdown__panel[hidden] {
+  display: none !important;
+}
+
+.tf-dropdown__list {
+  overflow: auto;
+  max-height: 240px;
+  padding: 4px 0;
+}
+
+.tf-dropdown__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #212121;
+  user-select: none;
+}
+
+.tf-dropdown__option:hover {
+  background: #f5f5f5;
+}
+
+.tf-dropdown__option--all {
+  border-bottom: 1px solid #eeeeee;
+}
+
+.tf-dropdown__option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex-shrink: 0;
+  accent-color: #40608f;
+  cursor: pointer;
+}
+
+/* ---------- Footer actions ---------- */
+
+/* Acciones sobre el fondo de la página (fuera de las cards) */
+.tf-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0 8px;
+  background: transparent;
+  border: 0;
+}
+
+.p-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.p-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(64, 96, 143, 0.28);
+}
+
+.p-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.p-button-primary {
+  background: var(--tep-primary);
+  color: #fff;
+}
+
+.p-button-primary:hover:not(:disabled) {
+  background: var(--tep-primary-hover);
+}
+
+.p-button-outlined {
+  background: var(--tep-white);
+  border-color: var(--tep-primary);
+  color: var(--tep-primary);
+}
+
+.p-button-outlined:hover:not(:disabled) {
+  background: rgba(64, 96, 143, 0.06);
+}
+
+/* ---------- Alerts / toast ---------- */
+
+.tf-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.tf-alert[hidden] {
+  display: none !important;
+}
+
+.tf-alert--error {
+  background: var(--tep-danger-bg);
+  color: var(--tep-danger);
+  border: 1px solid #f5c6c6;
+}
+
+.tf-alert--success {
+  background: var(--tep-success-bg);
+  color: var(--tep-success);
+  border: 1px solid #b7dfc8;
+}
+
+.tf-alert--info {
+  background: var(--tep-info-bg);
+  color: var(--tep-info);
+  border: 1px solid #c5d6ea;
+}
+
+.tf-alert i {
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .tf-grid,
+  .tf-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .tf-grid,
+  .tf-grid--3 {
+    grid-template-columns: 1fr;
+  }
+
+  .tf-actions {
+    flex-direction: column-reverse;
+  }
+
+  .tf-actions .p-button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf-families,
+  .tf-dropdown__caret {
+    animation: none;
+    transition: none;
+  }
+}

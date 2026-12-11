@@ -1,0 +1,90 @@
+/* Shell TEP — tokens, layout y utilidades de pantalla. */
+
+:root {
+  --tep-yellow: #ffc600;
+  --tep-navy: #00263a;
+  --tep-bar: #334b5d;
+  --tep-primary: #40608f;
+  --tep-primary-hover: #35527c;
+  --tep-text: #37474f;
+  --tep-text-soft: #637583;
+  --tep-muted: #86959c;
+  --tep-border: #e2e7ec;
+  --tep-border-strong: #c9d2dc;
+  --tep-surface: #fafafa;
+  --tep-white: #ffffff;
+  --tep-success: #1e7a4f;
+  --tep-success-bg: #e6f4ec;
+  --tep-danger: #c62828;
+  --tep-danger-bg: #fdecec;
+  --tep-info: #2f5d8c;
+  --tep-info-bg: #e8f0fa;
+  --tep-warn: #8a6100;
+  --tep-warn-bg: #fff3d1;
+  --tep-radius: 8px;
+  --tep-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04), 0 2px 8px rgba(16, 24, 40, 0.06);
+  --tep-page-width: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100vh;
+}
+
+body {
+  font-family: Inter, "Segoe UI", Roboto, system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--tep-text);
+  background: var(--tep-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tep-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.tep-body {
+  display: flex;
+  padding-top: 54px;
+  flex: 1;
+  min-height: 0;
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  margin-left: var(--tep-sidebar-width);
+  overflow: auto;
+  padding: 22px 28px 48px;
+  background: var(--tep-surface);
+}
+
+.page {
+  width: min(100%, var(--tep-page-width));
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

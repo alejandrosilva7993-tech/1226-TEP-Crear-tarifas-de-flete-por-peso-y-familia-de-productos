@@ -1,0 +1,134 @@
+/* TEP Sidebar — riel fijo de 72px (#00263a) con la iconografía real de TEP.
+   No se expande: el nombre del módulo se anuncia por tooltip y por lectores
+   de pantalla, nunca ocupa espacio en pantalla. */
+
+:root {
+  --tep-sidebar-width: 72px;
+  --tep-sidebar-item-size: 45px;
+  --tep-sidebar-icon-box: 40px;
+  --tep-sidebar-hover-bg: rgba(255, 255, 255, 0.16);
+  --tep-sidebar-active-bg: #52606f;
+}
+
+.tep-sidebar {
+  position: fixed;
+  top: 54px;
+  left: 0;
+  bottom: 0;
+  z-index: 150;
+  width: var(--tep-sidebar-width);
+  background: var(--tep-navy);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 10px 0 12px;
+  gap: 4px;
+  overflow-y: auto;
+  overflow-x: visible;
+}
+
+.tep-sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.tep-sidebar__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--tep-sidebar-item-size);
+  padding: 0 16px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.tep-sidebar__item:hover:not(.tep-sidebar__item--active),
+.tep-sidebar__item:focus-visible:not(.tep-sidebar__item--active) {
+  background: var(--tep-sidebar-hover-bg);
+}
+
+.tep-sidebar__item:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--tep-yellow);
+}
+
+/* Los SVG vienen dibujados a la misma escala dentro de su lienzo, así que se
+   usan a tamaño nativo dentro de una caja fija: eso conserva las proporciones
+   relativas del diseño (el camión ancho, la casa compacta) y los alinea. */
+.tep-sidebar__icon {
+  display: block;
+  flex-shrink: 0;
+  width: var(--tep-sidebar-icon-box);
+  height: var(--tep-sidebar-icon-box);
+  object-fit: none;
+}
+
+/* Estado activo igual que WEP: la fila completa se sombrea. */
+.tep-sidebar__item--active,
+.tep-sidebar__item--active:hover {
+  background: var(--tep-sidebar-active-bg);
+}
+
+/* La etiqueta no se muestra, pero sigue dando nombre accesible al ítem. */
+.tep-sidebar__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tep-sidebar__item::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-4px);
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: #1b2c38;
+  color: #ffffff;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  z-index: 60;
+}
+
+.tep-sidebar__item:hover::after,
+.tep-sidebar__item:focus-visible::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* El riel cabe en cualquier ancho, así que permanece visible también en móvil:
+   la navegación nunca queda detrás de un botón. */
+@media (max-width: 640px) {
+  :root {
+    --tep-sidebar-width: 60px;
+    --tep-sidebar-icon-box: 34px;
+    --tep-sidebar-item-size: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tep-sidebar__item,
+  .tep-sidebar__item::after {
+    transition: none;
+  }
+}

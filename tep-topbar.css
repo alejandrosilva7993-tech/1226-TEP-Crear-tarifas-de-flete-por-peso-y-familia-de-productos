@@ -1,0 +1,269 @@
+/* TEP Top Bar — mismo layout que el shell WEP con marca TEP:
+   franja amarilla #FFC600 de 6px + barra Net 80 #334b5d de 48px.
+   Es una barra de presentación: ninguno de sus elementos es interactivo. */
+
+.tep-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  flex-shrink: 0;
+  height: 54px;
+  background: var(--tep-yellow);
+  padding-top: 6px;
+}
+
+.tep-topbar__bar {
+  position: relative;
+  pointer-events: none;
+  user-select: none;
+  height: 48px;
+  background: var(--tep-bar);
+  display: flex;
+  align-items: center;
+  padding-left: 28px;
+  padding-right: 24px;
+}
+
+/* Botón de menú (hamburguesa) — 24x24 en x=28 */
+.tep-topbar__menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  flex-shrink: 0;
+  margin-right: 28px;
+}
+
+.tep-topbar__menu::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.tep-topbar__menu-icon {
+  position: relative;
+  width: 18px;
+  height: 12px;
+  display: block;
+}
+
+/* Logo TEP — cuadro redondeado de 64px que sobresale de la barra */
+.tep-topbar__app {
+  position: relative;
+  align-self: flex-start;
+  margin-top: -6px;
+  margin-right: 24px;
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  background: var(--tep-yellow);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.tep-topbar__app-icon {
+  width: 33.5px;
+  height: 23.2px;
+  display: block;
+}
+
+/* Marca */
+.tep-topbar__brand {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.tep-topbar__brand-title {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.tep-topbar__brand-sub {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: rgba(255, 255, 255, 0.86);
+  white-space: nowrap;
+}
+
+.tep-topbar__spacer {
+  flex: 1;
+  min-width: 16px;
+}
+
+/* CEDIS — campo desplegable a la derecha de la búsqueda */
+.tep-topbar__cedis {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 10.5px;
+  margin-right: 34px;
+  border: none;
+  border-radius: 19px;
+  background: #fafafa;
+  color: #596c7b;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 400;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tep-topbar__cedis-text {
+  white-space: nowrap;
+}
+
+.tep-topbar__cedis i {
+  margin-left: 8px;
+  font-size: 10px;
+  color: #596c7b;
+}
+
+/* Búsqueda — 240x32, radio 19px */
+.tep-topbar__search {
+  display: flex;
+  align-items: center;
+  gap: 10.5px;
+  height: 32px;
+  width: 240px;
+  padding: 0 10.5px;
+  background: #fafafa;
+  border: none;
+  border-radius: 19px;
+  flex-shrink: 1;
+  min-width: 120px;
+  margin-right: 16px;
+}
+
+.tep-topbar__search-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 13.5px;
+  color: #7a8b98;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tep-topbar__search-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: block;
+  object-fit: contain;
+}
+
+/* Acciones derecha */
+.tep-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.tep-topbar__action-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.tep-topbar__bell-shape {
+  width: 17.7px;
+  height: 22.75px;
+  display: block;
+}
+
+.tep-topbar__badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 11.6px;
+  height: 11.6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tep-topbar__badge-outer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tep-topbar__badge-inner {
+  position: relative;
+  width: 4.3px;
+  height: 5.9px;
+  display: block;
+}
+
+.tep-topbar__settings-inner {
+  width: 22.7px;
+  height: 23.35px;
+  display: block;
+  object-fit: contain;
+}
+
+.tep-topbar__avatar {
+  width: 35px;
+  height: 35px;
+  flex-shrink: 0;
+  display: block;
+  object-fit: contain;
+}
+
+@media (max-width: 900px) {
+  .tep-topbar__brand {
+    display: none;
+  }
+
+  .tep-topbar__cedis {
+    margin-right: 18px;
+  }
+
+  .tep-topbar__actions {
+    gap: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tep-topbar__search {
+    width: 44px;
+    min-width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .tep-topbar__search-text {
+    display: none;
+  }
+}

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEP — Crear Tarifa | Flete por peso y familia</title>
+  <link rel="icon" href="logo-tep-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/primeicons@7.0.0/primeicons.css" rel="stylesheet" crossorigin="anonymous">
+  <link rel="stylesheet" href="tep-app.css">
+  <link rel="stylesheet" href="tep-topbar.css">
+  <link rel="stylesheet" href="tep-sidebar.css">
+  <link rel="stylesheet" href="tep-tarifas.css">
+</head>
+<body>
+
+<div class="tep-shell">
+
+  <header class="tep-topbar">
+    <div class="tep-topbar__bar">
+      <span class="tep-topbar__menu" aria-hidden="true">
+        <img src="hamburger-color.svg" alt="" class="tep-topbar__menu-icon">
+      </span>
+      <span class="tep-topbar__app" aria-hidden="true">
+        <img src="logo-tep-icon.svg" alt="" class="tep-topbar__app-icon">
+      </span>
+      <div class="tep-topbar__brand">
+        <span class="tep-topbar__brand-title">Transportation</span>
+        <span class="tep-topbar__brand-sub">Efficiency and Productivity</span>
+      </div>
+      <div class="tep-topbar__spacer"></div>
+      <span class="tep-topbar__search" aria-hidden="true">
+        <span class="tep-topbar__search-text">Búsqueda en TEP</span>
+        <img src="icon-search.svg" alt="" class="tep-topbar__search-icon">
+      </span>
+      <span class="tep-topbar__cedis" aria-hidden="true">
+        <span class="tep-topbar__cedis-text">BodegaPrincipal</span>
+        <i class="pi pi-chevron-down" aria-hidden="true"></i>
+      </span>
+      <div class="tep-topbar__actions" aria-hidden="true">
+        <span class="tep-topbar__action-btn">
+          <img src="icon-bell-inner.svg" alt="" class="tep-topbar__bell-shape">
+          <span class="tep-topbar__badge">
+            <img src="badge-outer.svg" alt="" class="tep-topbar__badge-outer">
+            <img src="badge-inner.svg" alt="" class="tep-topbar__badge-inner">
+          </span>
+        </span>
+        <span class="tep-topbar__action-btn">
+          <img src="icon-settings-inner.svg" alt="" class="tep-topbar__settings-inner">
+        </span>
+        <img src="icon-user.svg" alt="" class="tep-topbar__avatar">
+      </div>
+    </div>
+  </header>
+
+  <div class="tep-body">
+    <nav class="tep-sidebar" id="tep-sidebar" aria-label="Navegación principal">
+      <div class="tep-sidebar__nav">
+        <span class="tep-sidebar__item" data-tooltip="Inicio">
+          <img src="icon-inicio.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Inicio</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Configuración">
+          <img src="icon-configuracion.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Configuración</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Documentos">
+          <img src="icon-gestor-documental.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Documentos</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Seguridad">
+          <img src="icon-seguridad.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Seguridad</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Solicitudes">
+          <img src="icon-solicitudes.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Solicitudes</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Embarques">
+          <img src="icon-embarques.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Embarques</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Evidencias">
+          <img src="icon-evidencias.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Evidencias</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Facturación">
+          <img src="icon-facturacion.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Facturación</span>
+        </span>
+        <span class="tep-sidebar__item tep-sidebar__item--active" aria-current="page" data-tooltip="Catálogos">
+          <img src="icon-catalogos.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Catálogos</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Reportes">
+          <img src="icon-reportes.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Reportes</span>
+        </span>
+        <span class="tep-sidebar__item" data-tooltip="Planeación">
+          <img src="icon-planeacion.svg" alt="" class="tep-sidebar__icon">
+          <span class="tep-sidebar__label">Planeación</span>
+        </span>
+      </div>
+    </nav>
+
+    <main class="main">
+      <div class="page">
+
+        <header class="tf-page-head">
+          <h1 class="tf-page-head__title" id="page-title">Crear Tarifa</h1>
+          <div class="tf-page-head__divider" aria-hidden="true"></div>
+        </header>
+
+        <form id="tarifa-form" class="tf-form" novalidate>
+
+            <section class="tf-card" aria-labelledby="info-title">
+              <div class="tf-card__header">
+                <h2 class="tf-card__title" id="info-title">Información de la Tarifa</h2>
+              </div>
+              <div class="tf-card__body">
+                <div class="tf-grid">
+
+                  <div class="tf-field" id="identificador-field">
+                    <label class="tf-field__label" for="identificador">Identificador <span class="req">*</span></label>
+                    <div class="tf-field__control">
+                      <input type="text" id="identificador" name="identificador" autocomplete="off" maxlength="40" aria-required="true">
+                    </div>
+                    <div class="tf-field__error" id="identificador-field-error"></div>
+                  </div>
+
+                  <div class="tf-field" id="pais-origen-field">
+                    <label class="tf-field__label" for="pais-origen">País de origen <span class="req">*</span></label>
+                    <div class="tf-field__control">
+                      <select id="pais-origen" name="paisOrigen" aria-required="true">
+                        <option value="México" selected>México</option>
+                        <option value="Estados Unidos">Estados Unidos</option>
+                        <option value="Canadá">Canadá</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="tf-field" id="cp-origen-field">
+                    <label class="tf-field__label" for="cp-origen">Código postal origen <span class="req">*</span></label>
+                    <div class="tf-field__control">
+                      <input type="text" id="cp-origen" name="cpOrigen" inputmode="numeric" maxlength="10" aria-required="true">
+                    </div>
+                    <div class="tf-field__error" id="cp-origen-field-error"></div>
+                  </div>
+
+                  <div class="tf-field" id="pais-destino-field">
+                    <label class="tf-field__label" for="pais-destino">País de destino <span class="req">*</span></label>
+                    <div class="tf-field__control">
+                      <select id="pais-destino" name="paisDestino" aria-required="true">
+                        <option value="México" selected>México</option>
+                        <option value="Estados Unidos">Estados Unidos</option>
+                        <option value="Canadá">Canadá</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="tf-field" id="cp-destino-field">
+                    <label class="tf-field__label" for="cp-destino">Código postal destino <span class="req">*</span></label>
+                    <div class="tf-field__control">
+                      <input type="text" id="cp-destino" name="cpDestino" inputmode="numeric" maxlength="10" aria-required="true">
+                    </div>
+                    <div class="tf-field__error" id="cp-destino-field-error"></div>
+                  </div>
+
+                  <div class="tf-field" id="linea-field">
+                    <label class="tf-field__label" for="linea">Línea de transporte <span class="req">*</span></label>
+                    <div class="tf-field__control">
+                      <select id="linea" name="linea" aria-required="true">
+                        <option value="">Seleccionar</option>
+                        <option>Transportes del Norte</option>
+                        <option>Logística Express</option>
+                        <option>Frío Nacional</option>
+                      </select>
+                    </div>
+                    <div class="tf-field__error" id="linea-field-error"></div>
+                  </div>
+
+                  <div class="tf-field" id="tipo-unidad-field">
+                    <label class="tf-field__label" for="tipo-unidad">Tipo de unidad <span class="req">*</span></label>
+                    <div class="tf-field__control">
+                      <select id="tipo-unidad" name="tipoUnidad" aria-required="true">
+                        <option value="">Seleccionar</option>
+                        <option>Caja seca 53'</option>
+                        <option>Torton</option>
+                        <option>Refrigerado 40'</option>
+                        <option>Rabón</option>
+                      </select>
+                    </div>
+                    <div class="tf-field__error" id="tipo-unidad-field-error"></div>
+                  </div>
+
+                  <div class="tf-field" id="temperatura-field">
+                    <label class="tf-field__label" for="temperatura">Temperatura</label>
+                    <div class="tf-field__control">
+                      <select id="temperatura" name="temperatura">
+                        <option value="">Seleccionar</option>
+                        <option>Ambiente</option>
+                        <option>Refrigerado</option>
+                        <option>Congelado</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="tf-field" id="tipo-tarifa-field">
+                    <label class="tf-field__label" for="tipo-tarifa">Tipo de tarifa <span class="req">*</span></label>
+                    <div class="tf-field__control">
+                      <select id="tipo-tarifa" name="tipoTarifa" aria-required="true">
+                        <option value="Normal" selected>Normal</option>
+                        <option value="Por peso">Por peso</option>
+                      </select>
+                    </div>
+                    <div class="tf-field__error" id="tipo-tarifa-field-error"></div>
+                  </div>
+
+                  <div class="tf-field tf-families" id="families-field" hidden>
+                    <label class="tf-field__label" id="families-label">Familias <span class="req">*</span></label>
+                    <div class="tf-dropdown" id="families-dropdown">
+                      <button
+                        type="button"
+                        class="tf-dropdown__trigger"
+                        id="families-trigger"
+                        aria-haspopup="listbox"
+                        aria-expanded="false"
+                        aria-labelledby="families-label"
+                        aria-controls="families-panel"
+                      >
+                        <span class="tf-dropdown__value" id="families-value">Seleccionar</span>
+                        <i class="pi pi-chevron-down tf-dropdown__caret" aria-hidden="true"></i>
+                      </button>
+                      <div class="tf-dropdown__panel" id="families-panel" role="listbox" aria-multiselectable="true" hidden>
+                        <div class="tf-dropdown__list" id="families-list"></div>
+                      </div>
+                    </div>
+                    <div class="tf-field__error" id="families-field-error"></div>
+                  </div>
+
+                  <div class="tf-field" id="tipo-cobro-field">
+                    <label class="tf-field__label" for="tipo-cobro">Tipo de cobro <span class="req">*</span></label>
+                    <div class="tf-field__control">
+                      <select id="tipo-cobro" name="tipoCobro" aria-required="true">
+                        <option value="">Seleccionar</option>
+                        <option>Por viaje</option>
+                        <option>Por km</option>
+                        <option>Por peso</option>
+                      </select>
+                    </div>
+                    <div class="tf-field__error" id="tipo-cobro-field-error"></div>
+                  </div>
+
+                  <div class="tf-field" id="cuentas-field">
+                    <label class="tf-field__label" for="cuentas">Cuentas</label>
+                    <div class="tf-field__control">
+                      <select id="cuentas" name="cuentas">
+                        <option value="">Seleccionar</option>
+                        <option>Cuenta general</option>
+                        <option>Cuenta exclusiva</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="tf-field" id="dias-obj-field">
+                    <label class="tf-field__label" for="dias-objetivos">Días objetivos</label>
+                    <div class="tf-field__control">
+                      <input type="number" id="dias-objetivos" name="diasObjetivos" min="0" step="1">
+                    </div>
+                  </div>
+
+                  <div class="tf-field" id="dias-evidencia-field">
+                    <label class="tf-field__label" for="dias-evidencia">Días objetivos evidencia</label>
+                    <div class="tf-field__control">
+                      <input type="number" id="dias-evidencia" name="diasEvidencia" min="0" step="1">
+                    </div>
+                  </div>
+
+                  <div class="tf-field" id="costo-field">
+                    <label class="tf-field__label" for="costo">Costo <span class="req">*</span></label>
+                    <div class="tf-field__control">
+                      <input type="text" id="costo" name="costo" inputmode="decimal" autocomplete="off" aria-required="true">
+                    </div>
+                    <div class="tf-field__error" id="costo-field-error"></div>
+                  </div>
+
+                  <div class="tf-field" id="km-field">
+                    <label class="tf-field__label" for="kilometros">Kilometros recorridos</label>
+                    <div class="tf-field__control">
+                      <input type="number" id="kilometros" name="kilometros" min="0" step="0.1">
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </section>
+
+            <section class="tf-card" aria-labelledby="caducidad-title">
+              <div class="tf-card__header">
+                <h2 class="tf-card__title" id="caducidad-title">Caducidad de la tarifa</h2>
+              </div>
+              <div class="tf-card__body">
+                <div class="tf-grid tf-grid--3">
+                  <div class="tf-field">
+                    <label class="tf-field__label" for="fecha-caducidad">Fecha de caducidad</label>
+                    <div class="tf-field__control tf-datepicker">
+                      <input type="date" id="fecha-caducidad" name="fechaCaducidad" class="tf-datepicker__input">
+                      <button type="button" class="tf-datepicker__btn" data-date-for="fecha-caducidad" aria-label="Abrir calendario">
+                        <i class="pi pi-calendar" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="tf-field">
+                    <label class="tf-field__label" for="nuevo-monto">Nuevo monto</label>
+                    <div class="tf-field__control">
+                      <input type="number" id="nuevo-monto" name="nuevoMonto" min="0" step="0.01">
+                    </div>
+                  </div>
+                  <div class="tf-field">
+                    <label class="tf-field__label" for="fecha-aplicacion">Fecha de aplicación</label>
+                    <div class="tf-field__control tf-datepicker">
+                      <input type="date" id="fecha-aplicacion" name="fechaAplicacion" class="tf-datepicker__input">
+                      <button type="button" class="tf-datepicker__btn" data-date-for="fecha-aplicacion" aria-label="Abrir calendario">
+                        <i class="pi pi-calendar" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div class="tf-actions">
+              <button type="button" class="p-button p-button-outlined" id="btn-cancelar">Cancelar</button>
+              <button type="submit" class="p-button p-button-primary" id="btn-crear" disabled>Crear</button>
+            </div>
+        </form>
+
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="tep-tarifas.js"></script>
+</body>
+</html>
